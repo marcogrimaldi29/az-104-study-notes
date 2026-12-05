@@ -73,7 +73,7 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 - **Anything private.** Issues are public, so leave out subscription and tenant IDs, account keys, SAS tokens, connection strings, public IP addresses and customer details, including in screenshots.
 - **Unofficial sources.** Exam dump sites, third-party practice tests and AI chat answers aren't accepted as the source for a content change.
 - **Promotion.** Links to courses, products or services, affiliate links and paid placements won't be added.
-- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/az-104-study-notes/security/advisories/new), as described in the [security policy](SECURITY.md), not in a public issue.
+- **Security vulnerabilities.** Please [report these privately](https://github.com/marcogrimaldi29/az-104-study-notes/security/advisories/new), as described in the [security policy](https://github.com/marcogrimaldi29/az-104-study-notes/blob/main/.github/SECURITY.md), not in a public issue.
 
 ---
 
@@ -89,13 +89,13 @@ To keep the notes accurate and the issue tracker useful, please don't open issue
 
 ## 🤝 Code of Conduct
 
-By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
+By opening, commenting on or reacting to issues here, you agree to follow the [Code of Conduct](https://github.com/marcogrimaldi29/az-104-study-notes/blob/main/.github/CODE_OF_CONDUCT.md). Comments that are abusive, spam or share live exam content may be hidden, edited or locked.
 
 ---
 
 ## 🔒 Security
 
-Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/az-104-study-notes/security/advisories/new) instead, so only you and I can see it. The [security policy](SECURITY.md) has the details.
+Found a security problem with the site or this repo? Please don't report it in a public issue. Use [Report a vulnerability](https://github.com/marcogrimaldi29/az-104-study-notes/security/advisories/new) instead, so only you and I can see it. The [security policy](https://github.com/marcogrimaldi29/az-104-study-notes/blob/main/.github/SECURITY.md) has the details.
 
 ---
 
