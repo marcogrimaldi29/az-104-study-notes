@@ -139,6 +139,28 @@ body .site-credit {
   color: #a3a0a8;
 }
 
+// 1.4.3: characters Rouge can't parse (e.g. the <id> placeholder in a
+// PowerShell sample) were #960050 on #1e0010, 2.3:1. Show them as plain code.
+.highlight .err {
+  color:            inherit;
+  background-color: transparent;
+}
+
+// 2.4.7 / 1.4.11: the theme marks focused buttons only with a 25% blue glow
+// (about 1.3:1). A solid outline in the link colour is 6:1 on the page.
+.btn:focus-visible {
+  outline:        2px solid #6aa6fc;
+  outline-offset: 2px;
+}
+
+// 2.4.3: below 50rem the theme draws the sidebar credit at the bottom of the
+// page while it stays fourth in the Tab order, so it's hidden there.
+@media (max-width: 49.99rem) {
+  .side-bar .site-footer {
+    display: none;
+  }
+}
+
 // 1.4.10: blocks that don't get a syntax highlighter (e.g. KQL) scroll
 // inside themselves instead of widening the page.
 .main-content pre {
