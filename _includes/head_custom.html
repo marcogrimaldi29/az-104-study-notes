@@ -305,14 +305,20 @@
   }
 
   function labelScrollRegions() {
+    var used = {};
     document.querySelectorAll(SCROLLERS).forEach(function (el) {
       var overflow = getComputedStyle(el).overflowX;
       var scrolls = (overflow === "auto" || overflow === "scroll") &&
                     el.scrollWidth > el.clientWidth + 1;
       if (scrolls) {
+        // Number repeats, e.g. two code blocks under one heading, so each
+        // region's name is unique.
+        var label = regionLabel(el);
+        used[label] = (used[label] || 0) + 1;
+        if (used[label] > 1) { label += " (" + used[label] + ")"; }
         el.setAttribute("tabindex", "0");
         el.setAttribute("role", "region");
-        el.setAttribute("aria-label", regionLabel(el));
+        el.setAttribute("aria-label", label);
         el.setAttribute("data-a11y-scroll", "");
       } else if (el.hasAttribute("data-a11y-scroll")) {
         el.removeAttribute("tabindex");
