@@ -39,25 +39,33 @@ mermaid: true
 
 ## 📊 Domain Weights
 
-```mermaid
-%%{init: {"theme":"base","themeVariables":{
+<figure class="diagram diagram-pie">
+<pre><code class="language-mermaid">%%{init: {"theme":"base","themeVariables":{
     "textColor":"#f0e6d8",
     "primaryColor":"#f0e6d8",
     "lineColor":"#f0e6d8",
     "background":"#382817",
-    "pie1":"#d69d20",
-    "pie2":"#5f7ba7",
-    "pie3":"#4ea08a",
-    "pie4":"#9a7a4a",
-    "pie5":"#b0655a"
+    "pie1":"#805e13",
+    "pie2":"#4e6589",
+    "pie3":"#356d5e",
+    "pie4":"#785f3a",
+    "pie5":"#90534a",
+    "pieOpacity":"1",
+    "pieSectionTextColor":"#f0e6d8",
+    "pieStrokeColor":"#27262b",
+    "pieOuterStrokeColor":"#f0e6d8"
 }}}%%
 pie title AZ-104 — Official Exam Domain Weights
-    "Manage Azure Identities & Governance (20–25%)" : 25
+    accTitle: AZ-104 official exam domain weights
+    accDescr: Identities and Governance 20 to 25 percent, Storage 15 to 20 percent, Compute 20 to 25 percent, Virtual Networking 15 to 20 percent, Monitor and Maintain 10 to 15 percent.
+    "Manage Azure Identities &amp; Governance (20–25%)" : 25
     "Implement and Manage Storage (15–20%)" : 20
     "Deploy and Manage Compute Resources (20–25%)" : 20
     "Implement and Manage Virtual Networking (15–20%)" : 20
     "Monitor and Maintain Azure Resources (10–15%)" : 15
-```
+</code></pre>
+<figcaption>AZ-104 official exam domain weights</figcaption>
+</figure>
 
 | # | Domain | Weight | Key Focus Areas |
 |---|--------|--------|----------------|
@@ -131,18 +139,28 @@ Key numbers, SLA tables, decision trees, CLI/PowerShell command reference, SKU c
 
 These notes follow the **official AZ-104 study guide** domain order. Recommended reading flow:
 
-```mermaid
-flowchart LR
+<figure class="diagram">
+<pre><code class="language-mermaid">%%{init: {"theme":"base","themeVariables":{
+    "primaryColor":"#382817",
+    "primaryTextColor":"#f0e6d8",
+    "primaryBorderColor":"#d4a574",
+    "lineColor":"#f0e6d8",
+    "textColor":"#f0e6d8"
+}}}%%
+flowchart TD
+    accTitle: Recommended reading order
+    accDescr: Prerequisites first, then Domain 1 Identity and Governance, Domain 2 Storage, Domain 3 Compute, Domain 4 Networking, Domain 5 Monitor and Maintain, and the Cheatsheet last.
     PRE["📘 Prerequisites\n(architecture fundamentals)"]
-    D1["🔐 Domain 1\nIdentity & Governance\n20–25%"]
+    D1["🔐 Domain 1\nIdentity &amp; Governance\n20–25%"]
     D2["🗄️ Domain 2\nStorage\n15–20%"]
     D3["🖥️ Domain 3\nCompute\n20–25%"]
     D4["🌐 Domain 4\nNetworking\n15–20%"]
-    D5["📊 Domain 5\nMonitor & Maintain\n10–15%"]
+    D5["📊 Domain 5\nMonitor &amp; Maintain\n10–15%"]
     SHEET["⚡ Cheatsheet\n(last-minute)"]
-
-    PRE --> D1 --> D2 --> D3 --> D4 --> D5 --> SHEET
-```
+    PRE --&gt; D1 --&gt; D2 --&gt; D3 --&gt; D4 --&gt; D5 --&gt; SHEET
+</code></pre>
+<figcaption>Recommended reading order</figcaption>
+</figure>
 
 ### 💡 Study Tips
 

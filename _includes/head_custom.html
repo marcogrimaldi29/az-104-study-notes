@@ -53,12 +53,9 @@
   }
 
   /* ── Tables ─────────────────────────────────────────── */
-  /* Make all tables scroll horizontally on small screens  */
+  /* Just the Docs' .table-wrapper scrolls wide tables on small screens,
+     so the table itself keeps display: table and its table semantics. */
   .main-content table {
-    display:    block;
-    width:      100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
     border-collapse: collapse;
     font-size:  0.875rem;
   }
@@ -264,6 +261,133 @@
     document.addEventListener("DOMContentLoaded", applyLinkTargets);
   } else {
     applyLinkTargets();
+  }
+})();
+</script>
+
+<!-- ── Accessibility helpers ──────────────────────────────
+  Added after the December 2026 WCAG 2.2 AA audit:
+    1. Anything that scrolls sideways (tables, code blocks, diagrams)
+       becomes a focusable, labelled region, so keyboard users can
+       scroll it with the arrow keys (2.1.1). The label comes from the
+       diagram's caption or the nearest heading above it.
+    2. Line-number gutters in code blocks are hidden from screen
+       readers, and the layout table around them is presentational.
+    3. Task-list checkboxes are labelled with their item's text (4.1.2).
+    4. Search announces how many results it found.
+───────────────────────────────────────────────────────── -->
+<script>
+(function () {
+  var SCROLLERS = ".main-content .table-wrapper, .main-content pre, .main-content div.highlight";
+
+  function cleanText(el) {
+    var copy = el.cloneNode(true);
+    copy.querySelectorAll(".anchor-heading").forEach(function (a) { a.remove(); });
+    return copy.textContent.replace(/\s+/g, " ").trim();
+  }
+
+  // Nearest h2–h4 before the element, in document order.
+  function headingBefore(el) {
+    var heads = document.querySelectorAll(".main-content h2, .main-content h3, .main-content h4");
+    var found = null;
+    heads.forEach(function (h) {
+      if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) { found = h; }
+    });
+    return found ? cleanText(found) : document.title.split(" | ")[0];
+  }
+
+  function regionLabel(el) {
+    var figure = el.closest("figure");
+    var caption = figure && figure.querySelector("figcaption");
+    if (caption) { return "Diagram: " + cleanText(caption); }
+    var table = el.querySelector("table:not(.rouge-table)");
+    return (table ? "Table: " : "Code: ") + headingBefore(el);
+  }
+
+  function labelScrollRegions() {
+    document.querySelectorAll(SCROLLERS).forEach(function (el) {
+      var overflow = getComputedStyle(el).overflowX;
+      var scrolls = (overflow === "auto" || overflow === "scroll") &&
+                    el.scrollWidth > el.clientWidth + 1;
+      if (scrolls) {
+        el.setAttribute("tabindex", "0");
+        el.setAttribute("role", "region");
+        el.setAttribute("aria-label", regionLabel(el));
+        el.setAttribute("data-a11y-scroll", "");
+      } else if (el.hasAttribute("data-a11y-scroll")) {
+        el.removeAttribute("tabindex");
+        el.removeAttribute("role");
+        el.removeAttribute("aria-label");
+        el.removeAttribute("data-a11y-scroll");
+      }
+    });
+  }
+
+  function fixCodeAndChecklists() {
+    document.querySelectorAll("table.rouge-table").forEach(function (t) {
+      t.setAttribute("role", "presentation");
+    });
+    document.querySelectorAll("td.rouge-gutter").forEach(function (td) {
+      td.setAttribute("aria-hidden", "true");
+    });
+    document.querySelectorAll("input.task-list-item-checkbox").forEach(function (box) {
+      var item = box.closest("li");
+      var text = "";
+      item.childNodes.forEach(function (n) {
+        if (n.nodeType === 3 || (n.nodeType === 1 && !/^(UL|OL)$/.test(n.tagName))) {
+          text += n.textContent;
+        }
+      });
+      box.setAttribute("aria-label", text.replace(/\s+/g, " ").trim());
+    });
+  }
+
+  function announceSearchResults() {
+    var results = document.getElementById("search-results");
+    var input = document.getElementById("search-input");
+    if (!results || !input) { return; }
+    var status = document.createElement("div");
+    status.className = "sr-only";
+    status.setAttribute("role", "status");
+    results.parentNode.insertBefore(status, results);
+    var timer;
+    new MutationObserver(function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        if (!input.value.trim()) { status.textContent = ""; return; }
+        var n = results.querySelectorAll(".search-result").length;
+        status.textContent = n === 0 ? "No results" : n === 1 ? "1 result" : n + " results";
+      }, 400);
+    }).observe(results, { childList: true, subtree: true });
+  }
+
+  function debounce(fn, ms) {
+    var t;
+    return function () { clearTimeout(t); t = setTimeout(fn, ms); };
+  }
+
+  function init() {
+    fixCodeAndChecklists();
+    labelScrollRegions();
+    announceSearchResults();
+    var relabel = debounce(labelScrollRegions, 200);
+    window.addEventListener("resize", relabel);
+    window.addEventListener("load", relabel);
+    // Mermaid draws its diagrams after the page loads, which changes their width.
+    var main = document.querySelector(".main-content");
+    if (main) {
+      new MutationObserver(function (records) {
+        if (records.some(function (r) { return r.target.closest && r.target.closest("figure.diagram"); })) {
+          relabel();
+        }
+      }).observe(main, { childList: true, subtree: true });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();
 </script>

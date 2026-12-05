@@ -96,3 +96,74 @@ body .support-actions a.support-star:hover { border-color: #D4A574; color: #f0e6
 // LinkedIn's own blue in both themes, lightening on hover.
 body .support-actions a.support-linkedin       { background: #0a66c2; border-color: #0a66c2; color: #ffffff; }
 body .support-actions a.support-linkedin:hover { background: #1275d1; border-color: #1275d1; color: #ffffff; }
+
+// ── Accessibility fixes (WCAG 2.2 AA audit, December 2026) ─
+// Plain colours only: theme variables aren't available in this file.
+
+// 1.4.1: links in running text keep an underline in their own colour,
+// so they don't rely on colour alone (the theme's grey underline is 1.5:1).
+a:not([class]) {
+  text-decoration-color: currentColor;
+}
+
+// 1.4.3: footer credit line (was #5c5962, 2.2:1).
+body .site-credit {
+  color: #a3a0a8;
+}
+
+// 1.4.3: code comments in the One Dark syntax theme (#63677e is 2.2:1 on
+// the #31343f code background; #9da2b9 is 4.9:1).
+.highlight .c,
+.highlight .c1,
+.highlight .cm,
+.highlight .cs,
+.highlight .cd,
+.highlight .ch,
+.highlight .cp,
+.highlight .cpf {
+  color: #9da2b9;
+}
+
+// 1.4.3: search box placeholder and the parent-page line in search results
+// (the theme fades that line to 50% opacity, 1.9:1).
+.search-input::placeholder {
+  color: #a3a0a8;
+  opacity: 1;
+}
+
+.search-result-doc.search-result-doc-parent {
+  opacity: 1;
+}
+
+.search-result-doc-parent .search-result-doc-title {
+  color: #a3a0a8;
+}
+
+// 1.4.10: blocks that don't get a syntax highlighter (e.g. KQL) scroll
+// inside themselves instead of widening the page.
+.main-content pre {
+  overflow-x: auto;
+}
+
+// Regions that scroll sideways are made focusable by the script in
+// head_custom.html, so they need a visible focus indicator.
+[data-a11y-scroll]:focus-visible {
+  outline:        2px solid #6aa6fc;
+  outline-offset: 2px;
+}
+
+// Diagrams: a caption that names each one, and a minimum width so the
+// text stays readable instead of shrinking with the screen (1.4.4).
+.main-content figure.diagram {
+  margin: 1rem 0 1.5rem;
+}
+
+.main-content figure.diagram figcaption {
+  margin-top:  0.5rem;
+  font-size:   0.875rem;
+  text-align:  center;
+}
+
+.main-content figure.diagram-pie svg {
+  min-width: 640px;
+}
