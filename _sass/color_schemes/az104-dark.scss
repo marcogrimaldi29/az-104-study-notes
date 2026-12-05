@@ -1,0 +1,6 @@
+// AZ-104 dark scheme: Just the Docs' dark scheme with a lighter link blue.
+// The theme's $blue-000 (#2c84fa) is only 3.6–4.1:1 on the page, table rows
+// and blockquotes. #6aa6fc reaches at least 5:1 on all of them (WCAG 1.4.3).
+@import "./color_schemes/dark";
+
+$link-color: #6aa6fc;
