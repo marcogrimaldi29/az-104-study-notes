@@ -27,7 +27,7 @@ Every report fits one of the five types in the issue template:
 |------|----------------|-------------|
 | 🐞 **Bug** | A broken link, a diagram that doesn't render, or search or navigation not working | A link returns 404, a Mermaid diagram shows up as plain code, or search finds nothing for a term that's on the page |
 | ✏️ **Content error** | Something in the notes is wrong or misleading | An Azure CLI or PowerShell command uses the wrong parameter, an SLA percentage is wrong, or a table puts a feature in the wrong SKU tier |
-| 🕰️ **Outdated content** | Azure or the exam has changed since the page was written | A service or SKU was renamed or retired, a default or limit has changed, or the study guide was revised after October 26, 2023 |
+| 🕰️ **Outdated content** | Azure or the exam has changed since the page was written | A service or SKU was renamed or retired, a default or limit has changed, or the study guide was revised after April 17, 2026 |
 | 📱 **Device issue** | The site looks or behaves wrongly on a specific device or browser | A wide comparison table is cut off on a phone in portrait, or the navigation menu won't close on a tablet |
 | 💬 **Other** | Anything else, including suggestions | A topic that would read better as a decision table or a diagram, or an exam caveat worth adding |
 
@@ -36,7 +36,7 @@ Every report fits one of the five types in the issue template:
 ## 🔎 Before You Open an Issue
 
 - **Search the existing issues**, [open and closed](https://github.com/marcogrimaldi29/az-104-study-notes/issues?q=is%3Aissue). If yours is already there, add a 👍 reaction or a comment with anything new rather than opening a duplicate.
-- **Check the date.** The notes are written against the **skills measured as of October 26, 2023**. If the "Skills measured as of" heading in the [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104) shows a newer date, say so in the issue — it tells me which revision to compare against.
+- **Check the date.** The notes are written against the **skills measured as of April 17, 2026**. If the "Skills measured as of" heading in the [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104) shows a newer date, say so in the issue — it tells me which revision to compare against.
 - **Check the current docs.** A quick look at the [Azure documentation](https://learn.microsoft.com/en-us/azure/), or the [Microsoft Entra documentation](https://learn.microsoft.com/en-us/entra/) for identity topics, usually confirms whether something has changed, and gives you the link the issue asks for.
 - **One problem per issue.** Separate issues are easier to track, fix and close. Several typos on the same page can go in one issue.
 - **For a site bug, hard-refresh first** (Ctrl+F5, or Cmd+Shift+R on a Mac) in case your browser is showing an older copy of the page.

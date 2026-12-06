@@ -93,7 +93,7 @@ https://mystorageacct.blob.core.windows.net/mycontainer/myblob.txt
 &ss=b                  ← storage service (b=blob)
 &srt=o                 ← resource type (o=object)
 &sp=r                  ← permissions (r=read)
-&se=2025-12-31T00:00Z  ← expiry time (UTC)
+&se=2027-12-31T00:00Z  ← expiry time (UTC)
 &spr=https             ← allowed protocol
 &sig=<signature>       ← HMAC-SHA256 signature
 ```
@@ -106,7 +106,7 @@ az storage container generate-sas \
   --account-name mystorageacct \
   --name mycontainer \
   --permissions rl \
-  --expiry 2025-12-31T23:59Z \
+  --expiry 2027-12-31T23:59Z \
   --https-only \
   --output tsv
 ```
@@ -124,7 +124,7 @@ az storage container policy create \
   --container-name mycontainer \
   --name ReadPolicy \
   --permissions r \
-  --expiry 2025-12-31T23:59Z
+  --expiry 2027-12-31T23:59Z
 
 # Create a SAS referencing the stored access policy
 az storage container generate-sas \
@@ -193,7 +193,7 @@ az storage account create \
 
 | Setting | Options | Notes |
 |---------|---------|-------|
-| **Performance** | Standard / Premium | Premium = NVMe; cannot change after creation |
+| **Performance** | Standard / Premium | Premium = SSD-backed, low latency; cannot change after creation |
 | **Redundancy** | LRS, ZRS, GRS, GZRS, RA-GRS, RA-GZRS | Can change after creation (with limitations) |
 | **Access tier** | Hot / Cool | Default tier for blobs; can override per blob |
 | **Min TLS** | TLS 1.0, 1.1, 1.2 | Set to TLS 1.2 for security |

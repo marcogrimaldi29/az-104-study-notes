@@ -104,19 +104,21 @@ az monitor log-analytics workspace create \
 |---------|--------|
 | VM | Azure Monitor Agent (AMA) + Data Collection Rule |
 | Storage Account | Diagnostic settings |
-| VNet NSG | NSG flow logs |
+| VNet traffic | Virtual network flow logs + Traffic Analytics (replacing NSG flow logs) |
 | Activity Log (subscription) | Diagnostic settings to workspace |
 | App Service | Diagnostic settings |
 
 ```bash
-# Create diagnostic setting to send VM metrics/logs to workspace
+# Create a diagnostic setting that sends a storage account's blob logs and metrics to the workspace
 az monitor diagnostic-settings create \
-  --name VMDiagSettings \
-  --resource /subscriptions/<sub>/resourceGroups/MyRG/providers/Microsoft.Compute/virtualMachines/MyVM \
+  --name BlobDiagSettings \
+  --resource /subscriptions/<sub>/resourceGroups/MyRG/providers/Microsoft.Storage/storageAccounts/mystorageacct/blobServices/default \
   --workspace /subscriptions/<sub>/resourceGroups/MyRG/providers/Microsoft.OperationalInsights/workspaces/MyWorkspace \
-  --metrics '[{"category": "AllMetrics", "enabled": true}]' \
-  --logs '[{"category": "VMInsightsHealth", "enabled": true}]'
+  --logs '[{"category": "StorageRead", "enabled": true}, {"category": "StorageWrite", "enabled": true}, {"category": "StorageDelete", "enabled": true}]' \
+  --metrics '[{"category": "Transaction", "enabled": true}]'
 ```
+
+> ⚠️ **Exam Caveat:** **Diagnostic settings** collect a resource's **platform logs and metrics** (and the subscription's Activity Log). They **don't collect a VM's guest OS logs or performance counters**: for those, install the **Azure Monitor Agent** and assign a **data collection rule (DCR)**. For storage accounts, set the diagnostic setting on each **service** (blob, file, queue, table), not on the account itself.
 
 ### Querying Logs with KQL
 
@@ -244,8 +246,8 @@ az monitor alert-processing-rule create \
   --name MaintenanceSuppress \
   --scopes /subscriptions/<sub>/resourceGroups/MyRG \
   --rule-type Suppression \
-  --schedule-start-datetime "2025-12-24 00:00:00" \
-  --schedule-end-datetime "2025-12-26 00:00:00"
+  --schedule-start-datetime "2027-12-24 00:00:00" \
+  --schedule-end-datetime "2027-12-26 00:00:00"
 ```
 
 ### VM Insights, Storage Insights, and Network Insights
@@ -264,7 +266,7 @@ az monitor alert-processing-rule create \
 |------|-----------|---------|
 | **Connection Troubleshoot** | On-demand | One-time connectivity test |
 | **Connection Monitor** | Continuous | Ongoing network health monitoring |
-| **NSG Flow Logs** | Continuous | Log all traffic decisions for analysis |
+| **Virtual network flow logs** | Continuous | Log IP traffic for a VNet, subnet or NIC; add **Traffic Analytics** for insights in Log Analytics |
 | **Packet Capture** | On-demand | Capture packets for deep analysis |
 
 ```bash
@@ -274,15 +276,18 @@ az network watcher configure \
   --enabled true \
   --resource-group NetworkWatcherRG
 
-# Enable NSG flow logs
+# Create a virtual network flow log with Traffic Analytics
 az network watcher flow-log create \
+  --location westeurope \
   --resource-group MyRG \
-  --nsg MyNSG \
+  --name MyVNetFlowLog \
+  --vnet MyVNet \
   --storage-account mystorageacct \
-  --workspace MyWorkspace \
-  --enabled true \
-  --name MyNSGFlowLog
+  --traffic-analytics true \
+  --workspace MyWorkspace
 ```
+
+> ⚠️ **Exam Caveat:** **NSG flow logs** can't be created after **30 June 2025** and retire on **30 September 2027**. **Virtual network flow logs** replace them: one flow log can cover a whole VNet, and it records traffic even where no NSG applies. Flow log data always lands in a **storage account**. Traffic Analytics processes it into a **Log Analytics workspace**.
 
 ---
 
@@ -367,7 +372,7 @@ az backup protection backup-now \
   --container-name iaasvmcontainer;iaasvmcontainerv2;MyRG;MyVM \
   --item-name MyVM \
   --backup-management-type AzureIaasVM \
-  --retain-until 2025-12-31
+  --retain-until 2027-12-31
 
 # List restore points
 az backup recoverypoint list \
@@ -479,7 +484,7 @@ az monitor metrics alert create \
 | Run a DR drill without affecting production | **Test failover** to isolated network in ASR |
 | Analyse which VMs haven't sent a heartbeat in 1 hour | KQL: `Heartbeat \| summarize max(TimeGenerated) by Computer \| where ... < ago(1h)` |
 | Send backup failure notifications to the ops team | Configure **Backup alerts** + action group with email |
-| Monitor network traffic decisions from NSGs | Enable **NSG flow logs** to a storage account and Log Analytics |
+| Log and analyse IP traffic through a VNet | Enable **virtual network flow logs** to a storage account, with **Traffic Analytics** to Log Analytics |
 | Continuously test that VMs can reach an internal API | Configure **Connection Monitor** in Network Watcher |
 
 ---

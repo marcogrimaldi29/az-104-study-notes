@@ -70,6 +70,30 @@ For `10.0.1.0/24`:
 
 > ⚠️ **Exam Caveat:** Azure reserves **5 IP addresses** per subnet. A /29 subnet has 8 IPs total — only **3 usable**. Always account for this in sizing calculations.
 
+**Private subnets and outbound access:**
+
+A VM with no explicit way out has historically still reached the internet through **default outbound access**: a Microsoft-owned public IP that can change without notice. That is being phased out:
+
+- For VNets created with **API versions released after 31 March 2026**, subnets are **private by default** (`defaultOutboundAccess = false`). The portal already creates private subnets
+- VMs in a private subnet **can't reach the internet or public Microsoft endpoints** unless you add an **explicit outbound method**:
+  - a **NAT Gateway** on the subnet (recommended)
+  - a **Standard public IP** on the VM's NIC
+  - **outbound rules** on a **Standard public load balancer**
+  - a UDR to a firewall/NVA that has one of the above
+- **Existing VNets aren't changed.** After you change a subnet's private setting, stop and deallocate its VMs for the change to apply
+
+```bash
+# Create a private subnet explicitly
+az network vnet subnet create \
+  --resource-group MyRG \
+  --vnet-name MyVNet \
+  --name AppSubnet \
+  --address-prefixes 10.0.3.0/24 \
+  --default-outbound false
+```
+
+> ⚠️ **Exam Caveat:** "A new VM can't download updates / reach the internet, but has no NSG blocking it" → check whether the subnet is **private** and whether there's an explicit outbound method, such as a **NAT Gateway**.
+
 ### VNet Peering
 
 Peering connects two VNets so traffic flows directly (not over internet), using **Azure backbone network**.
@@ -126,10 +150,10 @@ az network public-ip create \
 
 | SKU | Allocation | Default Security | AZ Support |
 |-----|-----------|-----------------|-----------|
-| **Basic** (deprecated) | Static or Dynamic | Open by default | ❌ |
+| **Basic** (**retired 30 Sep 2025**) | Static or Dynamic | Open by default | ❌ |
 | **Standard** | Static only | Closed by default (requires NSG) | ✅ |
 
-> ⚠️ **Exam Caveat:** Standard Public IPs are **secure by default** — all inbound traffic is blocked unless explicitly allowed by an NSG. Basic IPs are **open by default** and are being deprecated.
+> ⚠️ **Exam Caveat:** Standard Public IPs are **secure by default** — all inbound traffic is blocked unless explicitly allowed by an NSG. The Basic SKU (open by default, dynamic allowed) was **retired on 30 September 2025**, so new public IPs are **Standard**, **Static** and must match the SKU of any load balancer they're attached to.
 
 ### User-Defined Routes (UDRs)
 
@@ -180,8 +204,12 @@ az network vnet subnet update \
 | **Connection troubleshoot** | Test connectivity between two endpoints |
 | **Connection Monitor** | Continuous connectivity monitoring |
 | **Packet capture** | Capture network traffic on a VM |
-| **NSG flow logs** | Log all NSG decisions to a storage account |
+| **Virtual network flow logs** | Log IP traffic for a whole VNet, subnet or NIC to a storage account (and Traffic Analytics) |
+| **NSG diagnostics** | Show which NSG rule allows or denies a given flow |
+| **Effective security rules** | Show the combined NSG rules applied to a NIC |
 | **Topology** | Visualise network topology |
+
+> ⚠️ **Exam Caveat:** **NSG flow logs are retiring.** You can't create new ones after **30 June 2025**, and they retire on **30 September 2027**. Use **virtual network flow logs**, which also capture traffic that no NSG evaluates.
 
 ```bash
 # IP flow verify
@@ -333,13 +361,14 @@ az network bastion create \
 
 **Bastion SKUs:**
 
-| SKU | Concurrent Sessions | Native Client | Tunneling |
-|-----|--------------------|--------------|---------:|
-| **Basic** | Limited | ❌ | ❌ |
-| **Standard** | Higher | ✅ | ✅ |
-| **Premium** | Highest | ✅ | ✅ + session recording |
+| SKU | Deployment | Concurrent Sessions | Native Client | Peered VNets | Extras |
+|-----|-----------|--------------------|--------------|-------------|--------|
+| **Developer** | Shared, **free**; no AzureBastionSubnet or public IP | 1 VM at a time | ❌ | ❌ | Dev/test only, select regions |
+| **Basic** | Dedicated, 2 fixed instances | Up to 40 RDP / 80 SSH | ❌ | ✅ | — |
+| **Standard** | Dedicated, 2–50 instances | Up to 1,000 RDP / 2,000 SSH | ✅ | ✅ | Host scaling, shareable links, IP-based connect, file transfer |
+| **Premium** | Dedicated, 2–50 instances | Up to 1,000 RDP / 2,000 SSH | ✅ | ✅ | + Session recording, private-only deployment (no public IP) |
 
-> ⚠️ **Exam Caveat:** The Bastion subnet **must** be named exactly `AzureBastionSubnet`. It cannot be any other name. Minimum size is **/26**.
+> ⚠️ **Exam Caveat:** For the dedicated SKUs (Basic, Standard, Premium), the Bastion subnet **must** be named exactly `AzureBastionSubnet` and be at least **/26**. The **Developer** SKU needs neither the subnet nor a public IP, but connects to one VM at a time and doesn't support peered VNets. You can upgrade a SKU but not downgrade it.
 
 ### Service Endpoints
 
@@ -468,7 +497,7 @@ Azure Load Balancer distributes inbound traffic across backend VMs.
 
 | SKU | Scope | AZ Support | Backend | Notes |
 |-----|-------|-----------|---------|-------|
-| **Basic** (deprecated) | Regional | ❌ | Availability Set or VMSS | Free |
+| **Basic** (**retired 30 Sep 2025**) | Regional | ❌ | Availability Set or VMSS | Free; no SLA |
 | **Standard** | Regional/Global | ✅ | VMs, VMSS in VNet | Secure by default; SLA |
 | **Gateway** | Regional | ✅ | NVAs (Network Virtual Appliances) | For NVA chaining |
 

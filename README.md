@@ -28,9 +28,9 @@
 
 ## 📊 Official Domain Breakdown
 
-> ⚠️ **Official ranges** from the Microsoft study guide (updated April 2025)
+> ⚠️ **Official ranges** from the Microsoft study guide (skills measured as of April 17, 2026)
 
-```
+```mermaid
 pie title Exam Domain Weights of the AZ-104 (official ranges)
     "Manage Azure Identities & Governance (20–25%)" : 25
     "Implement and Manage Storage (15–20%)" : 20
@@ -51,14 +51,14 @@ pie title Exam Domain Weights of the AZ-104 (official ranges)
 
 ## 🗺️ Certification Path
 
-```
+```mermaid
 flowchart LR
-    AZ900["☁️ AZ-900\nAzure Fundamentals\n(Recommended)"]
-    AZ104["🔧 AZ-104\nAzure Administrator\nAssociate\n(This Exam)"]
-    AZ305["🏛️ AZ-305\nDesigning Azure\nInfrastructure Solutions\n(Next Step)"]
+    AZ900["☁️ AZ-900<br/>Azure Fundamentals<br/>(Recommended)"]
+    AZ104["🔧 AZ-104<br/>Azure Administrator<br/>Associate<br/>(This Exam)"]
+    AZ305["🏛️ AZ-305<br/>Designing Azure<br/>Infrastructure Solutions<br/>(Next Step)"]
 
     AZ900 -->|Foundation| AZ104
-    AZ104 -->|"Prerequisite\n(active cert required)"| AZ305
+    AZ104 -->|"Prerequisite<br/>(active cert required)"| AZ305
 ```
 
 ---
@@ -127,7 +127,7 @@ These notes are hosted on **GitHub Pages** and published as a searchable website
 
 The site includes full-text search, Mermaid diagram rendering, and mobile-friendly navigation for on-the-go review. The [accessibility statement](.github/ACCESSIBILITY.md) explains how the site is built and checked for accessibility, and how to report a barrier.
 
-These notes are designed to be a structured, exam-focused summary of the most important concepts and services baseds on the official [Microsoft AZ-104 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104){:target="_blank"} and its criteria.
+These notes are designed to be a structured, exam-focused summary of the most important concepts and services based on the official [Microsoft AZ-104 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104) and its criteria (skills measured as of April 17, 2026).
 
 Additional study notes maintained by me are also available for those pursuing Microsoft and Azure certifications at the following Landing Page:
 

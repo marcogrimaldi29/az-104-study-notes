@@ -130,7 +130,7 @@ az provider register --namespace Microsoft.Compute
 | Tooling | VS Code extension | VS Code extension + CLI |
 | Exam relevance | Interpret & modify | Interpret & modify |
 
-> ⚠️ **Exam Caveat:** Bicep is a **first-class citizen** on AZ-104 (April 2025 update). You must be able to read and modify both ARM JSON and Bicep files.
+> ⚠️ **Exam Caveat:** Bicep is a **first-class citizen** on AZ-104. The current skills outline asks you to interpret, modify and deploy both ARM JSON templates and Bicep files, and to export a deployment as an ARM template or convert one to Bicep.
 
 ---
 
