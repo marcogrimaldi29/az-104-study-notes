@@ -54,14 +54,20 @@ az ad user create \
 ```
 
 ```powershell
-# PowerShell
-$passwordProfile = New-Object -TypeName Microsoft.Open.AzureAD.Model.PasswordProfile
-$passwordProfile.Password = "P@ssword123"
-New-AzureADUser -DisplayName "Alice Smith" `
+# PowerShell (Microsoft Graph PowerShell SDK)
+Connect-MgGraph -Scopes "User.ReadWrite.All"
+$passwordProfile = @{
+  Password                      = "P@ssword123"
+  ForceChangePasswordNextSignIn = $true
+}
+New-MgUser -DisplayName "Alice Smith" `
   -UserPrincipalName "alice@contoso.com" `
+  -MailNickname "alice" `
   -PasswordProfile $passwordProfile `
-  -AccountEnabled $true
+  -AccountEnabled
 ```
+
+> 📝 **Note:** The old **AzureAD** and **MSOnline** PowerShell modules (`New-AzureADUser`, `Get-MsolUser`) are deprecated and being retired (MSOnline already is). Use **Microsoft Graph PowerShell** (`*-Mg*` cmdlets), the Azure CLI (`az ad`) or the portal.
 
 **Key user properties:**
 
@@ -364,11 +370,11 @@ az resource move \
   --ids /subscriptions/<sub-id>/resourceGroups/MyRG/providers/Microsoft.Compute/virtualMachines/MyVM
 ```
 
-> ⚠️ **Exam Caveat:** Not all resource types support move operations. Resources are briefly **locked during the move**. Verify with `az resource list-locations` before assuming a move is valid.
+> ⚠️ **Exam Caveat:** Not all resource types support move operations. Resources are briefly **locked during the move**. Check Microsoft's *move operation support for resources* table, or run the portal's move validation, before assuming a move is valid.
 
 ### Managing Subscriptions
 
-- A subscription is tied to an **Azure AD tenant**
+- A subscription trusts exactly one **Microsoft Entra tenant** (formerly Azure AD)
 - Subscriptions have **service limits** (quotas); you can request increases
 - Subscriptions can be **transferred** between tenants or billing accounts
 - Use **management groups** to apply policies across multiple subscriptions
@@ -430,8 +436,8 @@ az consumption budget create \
   --budget-name MonthlyBudget \
   --amount 500 \
   --time-grain Monthly \
-  --start-date 2025-01-01 \
-  --end-date 2025-12-31 \
+  --start-date 2027-01-01 \
+  --end-date 2027-12-31 \
   --resource-group MyRG
 ```
 

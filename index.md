@@ -2,7 +2,7 @@
 layout: home
 title: AZ-104 Study Notes
 nav_order: 1
-description: "AZ-104 Microsoft Azure Administrator Associate — complete study notes covering all exam domains with Mermaid diagrams, tables, and quick reference guides. Based on the official Microsoft study guide (updated April 2025)."
+description: "AZ-104 Microsoft Azure Administrator Associate — complete study notes covering all exam domains with Mermaid diagrams, tables, and quick reference guides. Based on the official Microsoft study guide (skills measured as of April 17, 2026)."
 permalink: /
 mermaid: true
 ---
@@ -18,7 +18,7 @@ mermaid: true
 
 ---
 
-> These notes are maintained by **[Marco Grimaldi](https://www.linkedin.com/in/marco-grimaldi29/){:target="_blank"}** and based on the **[official Microsoft AZ-104 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)** (updated April 2025).
+> These notes are maintained by **[Marco Grimaldi](https://www.linkedin.com/in/marco-grimaldi29/){:target="_blank"}** and based on the **[official Microsoft AZ-104 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104)** (skills measured as of April 17, 2026).
 > Find more certification guides, study tips, and tech content at **[🏠 marcogrimaldi29.com](https://marcogrimaldi29.com){:target="_blank"}**.
 > *Not affiliated with or endorsed by Microsoft. Always verify against the latest Microsoft documentation.*
 
@@ -189,7 +189,7 @@ flowchart TD
 
 The site includes full-text search, Mermaid diagram rendering, and mobile-friendly navigation for on-the-go review. 
 
-These notes are designed to be a structured, exam-focused summary of the most important concepts and services baseds on the official **[Microsoft AZ-104 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104){:target="_blank"}** and its criteria.
+These notes are designed to be a structured, exam-focused summary of the most important concepts and services based on the official **[Microsoft AZ-104 Study Guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-104){:target="_blank"}** and its criteria.
 
 Additional study notes maintained by me are also available for those pursuing Microsoft and Azure certifications at the following Landing Page:
 

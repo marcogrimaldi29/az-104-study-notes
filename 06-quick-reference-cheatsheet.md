@@ -46,8 +46,8 @@ Last-minute review: key numbers, SLA tables, decision trees, CLI/PowerShell comm
 | Blob soft delete max retention | **365 days** |
 | Container soft delete max retention | **365 days** |
 | File share soft delete max retention | **365 days** |
-| Log Analytics metric retention (default) | **93 days** |
-| Log Analytics log retention (default) | **90 days (configurable to 730)** |
+| Azure Monitor platform metrics retention | **93 days** |
+| Log Analytics log retention (default) | **30 days** analytics retention (up to 2 years); total retention up to **12 years** |
 | Recovery Services vault redundancy lock-in | Must set **before first backup item** |
 
 ---
@@ -227,9 +227,14 @@ Run a container in Azure?
 |------|---------|
 | "ARM Complete mode is safe for updates" | ❌ Complete mode deletes resources not in template |
 | "Temporary disk data survives VM stop/deallocate" | ❌ Data is lost — temp disk is ephemeral |
-| "ADE and SSE are the same" | ❌ ADE = OS-level; SSE = storage-level. Both can be active |
+| "SSE already encrypts the temp disk and disk caches" | ❌ SSE encrypts only in Storage. Use **encryption at host** for end-to-end encryption |
+| "Use Azure Disk Encryption (ADE) for new VMs" | ❌ ADE retires 15 Sep 2028. Use **encryption at host**, and note the two can't be combined on one VM |
 | "You can add a VM to an Availability Set after creation" | ❌ Set must exist first; VM must be recreated |
 | "Basic App Service plan supports deployment slots" | ❌ Standard or higher required |
+| "App Service backup needs Standard tier" | ❌ Basic and up. Automatic backups need no storage account; custom backups do |
+| "Basic App Service plan can autoscale" | ❌ Basic is manual scale-out only; autoscale needs Standard+ |
+| "A CPU scale rule lets a container app scale to zero" | ❌ CPU/memory rules can't; use HTTP or event (KEDA) rules |
+| "ACI has an autoscale setting" | ❌ Redeploy with more CPU/memory, or add container groups |
 
 ### Domain 4 — Networking
 
@@ -241,6 +246,9 @@ Run a container in Azure?
 | "Service endpoints give PaaS a private IP" | ❌ Private Endpoints give a private IP; Service Endpoints don't |
 | "CNAME can be used at the zone apex" | ❌ Use Alias records for apex domains |
 | "Azure Load Balancer handles HTTP routing" | ❌ Layer 4 only; use Application Gateway for Layer 7 |
+| "Deploy a Basic public IP or Basic Load Balancer" | ❌ Both retired 30 Sep 2025; use Standard |
+| "A VM in a new VNet always gets internet access" | ❌ New VNets default to **private subnets**; add a NAT Gateway, public IP or LB outbound rule |
+| "Every Bastion SKU needs AzureBastionSubnet" | ❌ Developer SKU doesn't (but it's one VM at a time, no peering) |
 
 ### Domain 5 — Monitor & Maintain
 
@@ -251,6 +259,8 @@ Run a container in Azure?
 | "Test Failover in ASR impacts production" | ❌ Test failover uses isolated network — no impact |
 | "After ASR failover, protection is automatic" | ❌ Must commit + manually re-protect (failback setup) |
 | "Metric alerts work on Log Analytics KQL" | ❌ Use Log Search Alert for KQL-based conditions |
+| "Create NSG flow logs to log traffic" | ❌ No new NSG flow logs since 30 Jun 2025; use **virtual network flow logs** |
+| "A diagnostic setting collects VM guest logs" | ❌ Guest OS data needs the Azure Monitor Agent + a data collection rule |
 
 ---
 
@@ -275,7 +285,7 @@ az storage account create --name <name> --resource-group MyRG --sku Standard_LRS
 az storage container create --account-name <name> --name mycontainer
 az storage blob upload --account-name <name> --container-name mycontainer --name file.txt --file ./file.txt
 az storage account keys list --account-name <name> --resource-group MyRG
-az storage container generate-sas --account-name <name> --name mycontainer --permissions rl --expiry 2025-12-31T23:59Z
+az storage container generate-sas --account-name <name> --name mycontainer --permissions rl --expiry 2027-12-31T23:59Z
 azcopy copy 'src' 'dst?<SAS>' --recursive
 ```
 
@@ -284,7 +294,9 @@ azcopy copy 'src' 'dst?<SAS>' --recursive
 ```bash
 az vm create --resource-group MyRG --name MyVM --image Ubuntu2204 --size Standard_D2s_v3 --admin-username azureuser
 az vm resize --resource-group MyRG --name MyVM --size Standard_D4s_v3
-az vm encryption enable --resource-group MyRG --name MyVM --disk-encryption-keyvault MyKV
+az vm update --resource-group MyRG --name MyVM --set securityProfile.encryptionAtHost=true   # VM deallocated first
+az group export --name MyRG > template.json && az bicep decompile --file template.json
+az appservice plan update --resource-group MyRG --name MyPlan --number-of-workers 3
 az vmss create --resource-group MyRG --name MyVMSS --image Ubuntu2204 --instance-count 3
 az webapp create --resource-group MyRG --plan MyPlan --name myapp --runtime "NODE:20-lts"
 az webapp deployment slot create --name myapp --resource-group MyRG --slot staging
@@ -339,20 +351,26 @@ az backup job list --resource-group MyRG --vault-name MyVault -o table
 - [ ] ARM Incremental vs Complete mode
 - [ ] VM availability: Availability Set (99.95%) vs Zones (99.99%)
 - [ ] Temp disk: lost on stop/deallocate, not backed up
-- [ ] ADE (BitLocker/DM-Crypt) vs SSE (Azure Storage layer)
+- [ ] SSE (always on, in Storage) vs encryption at host (end-to-end, temp disk + caches) vs ADE (guest OS, retiring 2028)
+- [ ] Export a template (snapshot vs deployment history) and decompile ARM JSON to Bicep
+- [ ] ACI sizing (no autoscale) vs ACA min/max replicas and scale rules
+- [ ] App Service scaling: scale up vs out; manual (Basic) / autoscale (Standard+) / automatic (Premium v2+)
+- [ ] App Service backup: Basic+; automatic vs custom
 - [ ] Deployment slots: Standard+ only; sticky settings not swapped
 
 ### Networking
 - [ ] VNet Peering: non-transitive, bidirectional
 - [ ] NSG: applied at subnet AND/OR NIC; both must allow for traffic
-- [ ] Standard Public IP: secure by default (all inbound blocked)
-- [ ] AzureBastionSubnet: exact name required, minimum /26
+- [ ] Standard Public IP: secure by default (all inbound blocked); Basic SKU retired
+- [ ] Private subnets / default outbound access: explicit outbound needed (NAT Gateway)
+- [ ] AzureBastionSubnet: exact name required, minimum /26 (not needed for the Developer SKU)
+- [ ] Network Watcher: virtual network flow logs (NSG flow logs retiring)
 - [ ] Service Endpoint vs Private Endpoint: no private IP vs private IP
 - [ ] Load Balancer (Layer 4) vs Application Gateway (Layer 7)
 - [ ] CNAME cannot be at apex; use Alias record
 
 ### Monitor & Backup
-- [ ] Metrics: 93-day retention; Logs: 90-day default (configurable)
+- [ ] Metrics: 93-day retention; Logs: 30-day default analytics retention (up to 2 years; total up to 12 years)
 - [ ] KQL basics: where, project, summarize, extend, render
 - [ ] Alert types: Metric, Log Search, Activity Log
 - [ ] Vault redundancy must be set before first backup
