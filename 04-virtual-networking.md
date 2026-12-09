@@ -595,7 +595,3 @@ az network lb address-pool show \
 | Route traffic by URL path (/api vs /web) | **Application Gateway** (Layer 7, not covered by Load Balancer) |
 | Host DNS for a custom domain in Azure | **Azure DNS Public Zone** |
 | Block all internet inbound except port 443 | NSG inbound rule: Allow 443, ensure DenyAll has higher priority number |
-
----
-
-[← Domain 3 — Compute](/az-104-study-notes/03-compute/){: .btn } [Domain 5 — Monitor & Maintain →](/az-104-study-notes/05-monitor-maintain/){: .btn .btn-primary }

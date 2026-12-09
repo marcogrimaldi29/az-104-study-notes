@@ -444,7 +444,3 @@ Automates **tier transitions** and **deletions** based on rules:
 | Enforce encryption with company-managed keys | Use **Customer-Managed Keys (CMK)** stored in Azure Key Vault |
 | Mount a file share on Windows Server | Use **Azure Files** via SMB with storage account key |
 | Reduce storage costs for blobs rarely accessed | Move to **Cool** or **Archive** tier; use lifecycle management |
-
----
-
-[← Domain 1 — Identity](/az-104-study-notes/01-identity-governance/){: .btn } [Domain 3 — Compute →](/az-104-study-notes/03-compute/){: .btn .btn-primary }

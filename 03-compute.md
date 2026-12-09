@@ -592,7 +592,7 @@ az webapp config hostname add \
 
 Backup and restore is available in the **Basic, Standard, Premium and Isolated** tiers (not Free). On Basic, you can back up and restore only the production slot.
 
-| | Automatic backups | Custom backups |
+| <span class="sr-only">Feature</span> | Automatic backups | Custom backups |
 |---|---|---|
 | Setup | None: on by default in supported tiers | You configure a **storage account** and container (SAS-based access) |
 | Frequency | Hourly, not configurable | On demand, or on a schedule (every 2 hours at most often) |
@@ -667,7 +667,3 @@ az webapp deployment slot swap \
 | Map a custom domain to an App Service | Add CNAME/A record in DNS + **Add custom domain** in portal |
 | Preview ARM template changes without deploying | Use `az deployment group what-if` |
 | Allow App Service to access a SQL database in a private VNet | Enable **VNet Integration** on the App Service |
-
----
-
-[← Domain 2 — Storage](/az-104-study-notes/02-storage/){: .btn } [Domain 4 — Networking →](/az-104-study-notes/04-virtual-networking/){: .btn .btn-primary }

@@ -319,7 +319,3 @@ Before starting domain study, confirm you can answer:
 - [ ] What does 99.95% SLA mean in minutes of downtime per month?
 - [ ] What is the difference between LRS, ZRS, GRS, and GZRS?
 - [ ] What SKU of Public IP is required for Availability Zone support?
-
----
-
-[← Back to Home](/az-104-study-notes/){: .btn } [Domain 1 — Identity & Governance →](/az-104-study-notes/01-identity-governance/){: .btn .btn-primary }

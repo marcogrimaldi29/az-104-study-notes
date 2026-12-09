@@ -380,5 +380,3 @@ az backup job list --resource-group MyRG --vault-name MyVault -o table
 ---
 
 **Good luck on the exam! 🎯**
-
-[← Monitor & Maintain](/az-104-study-notes/05-monitor-maintain/){: .btn } [Back to Home](/az-104-study-notes/){: .btn .btn-primary }
