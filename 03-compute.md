@@ -667,7 +667,3 @@ az webapp deployment slot swap \
 | Map a custom domain to an App Service | Add CNAME/A record in DNS + **Add custom domain** in portal |
 | Preview ARM template changes without deploying | Use `az deployment group what-if` |
 | Allow App Service to access a SQL database in a private VNet | Enable **VNet Integration** on the App Service |
-
----
-
-[← Domain 2 — Storage](/az-104-study-notes/02-storage/){: .btn } [Domain 4 — Networking →](/az-104-study-notes/04-virtual-networking/){: .btn .btn-primary }

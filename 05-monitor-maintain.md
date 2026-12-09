@@ -486,7 +486,3 @@ az monitor metrics alert create \
 | Send backup failure notifications to the ops team | Configure **Backup alerts** + action group with email |
 | Log and analyse IP traffic through a VNet | Enable **virtual network flow logs** to a storage account, with **Traffic Analytics** to Log Analytics |
 | Continuously test that VMs can reach an internal API | Configure **Connection Monitor** in Network Watcher |
-
----
-
-[← Domain 4 — Networking](/az-104-study-notes/04-virtual-networking/){: .btn } [Quick Reference Cheatsheet →](/az-104-study-notes/06-quick-reference-cheatsheet/){: .btn .btn-primary }

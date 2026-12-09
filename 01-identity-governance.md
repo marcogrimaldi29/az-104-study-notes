@@ -459,7 +459,3 @@ az consumption budget create \
 | Apply a policy to 10 subscriptions at once | Apply policy at **Management Group** scope |
 | A user needs to add new members to a group but not change RBAC | Assign them **Group Owner** role (not User Access Administrator) |
 | Dynamic group for all users in "Sales" department | Create Dynamic Security group with rule `user.department -eq "Sales"` |
-
----
-
-[← Prerequisites](/az-104-study-notes/00-azure-prerequisites/){: .btn } [Domain 2 — Storage →](/az-104-study-notes/02-storage/){: .btn .btn-primary }
