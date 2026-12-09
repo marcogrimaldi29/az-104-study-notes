@@ -592,7 +592,7 @@ az webapp config hostname add \
 
 Backup and restore is available in the **Basic, Standard, Premium and Isolated** tiers (not Free). On Basic, you can back up and restore only the production slot.
 
-| | Automatic backups | Custom backups |
+| <span class="sr-only">Feature</span> | Automatic backups | Custom backups |
 |---|---|---|
 | Setup | None: on by default in supported tiers | You configure a **storage account** and container (SAS-based access) |
 | Frequency | Hourly, not configurable | On demand, or on a schedule (every 2 hours at most often) |
