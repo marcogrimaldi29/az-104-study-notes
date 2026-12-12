@@ -83,7 +83,7 @@ pie title AZ-104 — Official Exam Domain Weights
 
 Core Azure architecture you must know cold before exam day: global infrastructure, ARM model, resource hierarchy, networking basics, identity concepts, and SLA math.
 
-[Read →](./00-azure-prerequisites/){: .btn .btn-outline }
+[Read →](./00-azure-prerequisites/){: .btn .home-btn }
 
 ---
 
@@ -91,7 +91,7 @@ Core Azure architecture you must know cold before exam day: global infrastructur
 
 **20–25%** of exam. Microsoft Entra ID, user and group management, RBAC roles and scopes, Azure Policy, resource locks, tagging, subscriptions, management groups, and Azure Cost Management.
 
-[Read →](./01-identity-governance/){: .btn .btn-outline }
+[Read →](./01-identity-governance/){: .btn .home-btn }
 
 ---
 
@@ -99,7 +99,7 @@ Core Azure architecture you must know cold before exam day: global infrastructur
 
 **15–20%** of exam. Storage account types and redundancy options, Blob storage tiers and lifecycle, Azure Files and SMB/NFS, SAS tokens, access keys, stored policies, identity-based access, AzCopy, and Storage Explorer.
 
-[Read →](./02-storage/){: .btn .btn-outline }
+[Read →](./02-storage/){: .btn .home-btn }
 
 ---
 
@@ -107,7 +107,7 @@ Core Azure architecture you must know cold before exam day: global infrastructur
 
 **20–25%** of exam. ARM templates and Bicep, virtual machines and disks, availability sets and zones, VM Scale Sets, Azure Container Instances, Azure Container Apps, Container Registry, and Azure App Service including slots, TLS, and custom domains.
 
-[Read →](./03-compute/){: .btn .btn-outline }
+[Read →](./03-compute/){: .btn .home-btn }
 
 ---
 
@@ -115,7 +115,7 @@ Core Azure architecture you must know cold before exam day: global infrastructur
 
 **15–20%** of exam. VNet design, subnets and peering, NSGs and ASGs, route tables, Azure Bastion, service and private endpoints, Azure DNS (public and private zones), Azure Load Balancer, and Application Gateway basics.
 
-[Read →](./04-virtual-networking/){: .btn .btn-outline }
+[Read →](./04-virtual-networking/){: .btn .home-btn }
 
 ---
 
@@ -123,7 +123,7 @@ Core Azure architecture you must know cold before exam day: global infrastructur
 
 **10–15%** of exam. Azure Monitor metrics and logs, Log Analytics workspaces, KQL queries, alert rules, action groups, VM Insights, Network Watcher, Azure Backup, Recovery Services vaults, and Azure Site Recovery.
 
-[Read →](./05-monitor-maintain/){: .btn .btn-outline }
+[Read →](./05-monitor-maintain/){: .btn .home-btn }
 
 ---
 
@@ -131,7 +131,7 @@ Core Azure architecture you must know cold before exam day: global infrastructur
 
 Key numbers, SLA tables, decision trees, CLI/PowerShell command reference, SKU comparison tables, exam traps by domain, and a pre-exam checklist.
 
-[Read →](./06-quick-reference-cheatsheet/){: .btn .btn-outline }
+[Read →](./06-quick-reference-cheatsheet/){: .btn .home-btn }
 
 ---
 
