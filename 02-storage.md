@@ -16,7 +16,7 @@ mermaid: true
 Covers storage accounts, redundancy, SAS tokens, access policies, encryption, Azure Files, Blob storage, lifecycle management, and data tools.
 {: .fs-5 .fw-300 }
 
-> 📁 [← Back to Home](/az-104-study-notes/)
+[← Back to Home](/az-104-study-notes/){: .back-to-home }
 
 ---
 

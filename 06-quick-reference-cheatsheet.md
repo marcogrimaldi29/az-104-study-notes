@@ -13,7 +13,7 @@ mermaid: true
 Last-minute review: key numbers, SLA tables, decision trees, CLI/PowerShell commands, SKU comparisons, and exam traps by domain.
 {: .fs-5 .fw-300 }
 
-> 📁 [← Back to Home](/az-104-study-notes/)
+[← Back to Home](/az-104-study-notes/){: .back-to-home }
 
 ---
 

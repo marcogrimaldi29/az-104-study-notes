@@ -97,10 +97,46 @@ body .support-actions a.support-star:hover { border-color: #D4A574; color: #f0e6
 body .support-actions a.support-linkedin       { background: #0a66c2; border-color: #0a66c2; color: #ffffff; }
 body .support-actions a.support-linkedin:hover { background: #1275d1; border-color: #1275d1; color: #ffffff; }
 
-// ── Back to top ───────────────────────────────────────────
-// Rendered by _includes/back_to_top.html after the footer banners, as a
-// full-width button in the same style as "Star the repo on GitHub".
-body .main-content a.back-to-top {
+// ── Home page buttons ─────────────────────────────────────
+// Start Studying and View on GitHub in index.md, in the Back to top style.
+// They keep the theme's .btn for its size, so the colours are set for every
+// state or the theme's blue comes back. The #f0e6d8 text is 5.7:1 on the
+// dark walnut main button and 11.8:1 on the other.
+body .main-content a.home-btn {
+  &,
+  &:hover,
+  &:focus,
+  &:active {
+    background:    rgba(56, 40, 23, 0.6);
+    border:        1px solid rgba(212, 165, 116, 0.3);
+    border-radius: 0.4rem;
+    box-shadow:    none;
+    color:         #f0e6d8;
+    font-weight:   600;
+    transition:    border-color 0.15s, transform 0.15s;
+  }
+
+  &:hover {
+    border-color: #D4A574;
+    transform:    translateY(-1px);
+  }
+}
+
+body .main-content a.home-btn-primary {
+  &,
+  &:hover,
+  &:focus,
+  &:active {
+    background: #7B4F2E;
+  }
+}
+
+// ── Back to top / Back to Home ────────────────────────────
+// Back to top is rendered by _includes/back_to_top.html after the footer
+// banners, and Back to Home is the link under each page's title. Both are
+// full-width buttons in the same style as "Star the repo on GitHub".
+body .main-content a.back-to-top,
+body .main-content a.back-to-home {
   display:         flex;
   justify-content: center;
   align-items:     center;
@@ -117,7 +153,8 @@ body .main-content a.back-to-top {
   transition:      border-color 0.15s, transform 0.15s;
 }
 
-body .main-content a.back-to-top:hover {
+body .main-content a.back-to-top:hover,
+body .main-content a.back-to-home:hover {
   border-color:    #D4A574;
   color:           #f0e6d8;
   text-decoration: none;
@@ -233,6 +270,7 @@ body .site-credit {
 // (about 1.3:1). A solid outline in the link colour is 6:1 on the page.
 .btn:focus-visible,
 body .main-content a.back-to-top:focus-visible,
+body .main-content a.back-to-home:focus-visible,
 body .main-content a.page-nav-link:focus-visible {
   outline:        2px solid #6aa6fc;
   outline-offset: 2px;

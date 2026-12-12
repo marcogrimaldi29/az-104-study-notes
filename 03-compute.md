@@ -16,7 +16,7 @@ mermaid: true
 Covers ARM templates and Bicep, virtual machines and disks, availability sets and zones, VM Scale Sets, containers, and Azure App Service.
 {: .fs-5 .fw-300 }
 
-> 📁 [← Back to Home](/az-104-study-notes/)
+[← Back to Home](/az-104-study-notes/){: .back-to-home }
 
 ---
 
