@@ -16,7 +16,7 @@ mermaid: true
 Covers Azure Monitor, Log Analytics, alerts, action groups, VM Insights, Network Watcher, Azure Backup, Recovery Services vaults, and Azure Site Recovery.
 {: .fs-5 .fw-300 }
 
-> 📁 [← Back to Home](/az-104-study-notes/)
+[← Back to Home](/az-104-study-notes/){: .back-to-home }
 
 ---
 

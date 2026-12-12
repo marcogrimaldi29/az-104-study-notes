@@ -16,7 +16,7 @@ mermaid: true
 Covers Microsoft Entra ID, users, groups, RBAC, Azure Policy, resource locks, tags, subscriptions, and cost management.
 {: .fs-5 .fw-300 }
 
-> 📁 [← Back to Home](/az-104-study-notes/)
+[← Back to Home](/az-104-study-notes/){: .back-to-home }
 
 ---
 
